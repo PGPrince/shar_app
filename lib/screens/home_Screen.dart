@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shar_app/splash_screen/splash_screen.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -14,10 +15,14 @@ class HomeScreen extends StatelessWidget {
         ),
         actions: [
           IconButton(
-            onPressed: () {
-              Navigator.push(
+            onPressed: () async {
+              var sp = await SharedPreferences.getInstance();
+              sp.clear();
+
+              Navigator.pushAndRemoveUntil(
                 context,
                 MaterialPageRoute(builder: (context) => SplashScreen()),
+                (route) => false,
               );
             },
             icon: Icon(Icons.logout),
